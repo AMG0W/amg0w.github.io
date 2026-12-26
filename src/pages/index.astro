@@ -1,16 +1,140 @@
 ---
----
+import { existsSync } from 'node:fs';
 
+// Put portrait.jpg and cv.pdf in public/. Only include files intended for publication.
+const portrait = existsSync('public/portrait.jpg');
+const showCV = true; // Change to true after adding the updated public CV.
+const cv = showCV && existsSync('public/cv.pdf');
+// Add addresses and full profile URLs here. Empty fields stay hidden.
+const email = 'aresmei@umich.edu';
+const personalEmail = 'Mei2486339238@gmail.com';
+const linkedin = 'https://www.linkedin.com/in/ares-mei-3328a7325/';
+const scholar = '';
+const github = 'https://github.com/AMG0W';
+const links = [
+  ['University email', email ? 'mailto:' + email : ''],
+  ['Personal email', personalEmail ? 'mailto:' + personalEmail : ''],
+  ['LinkedIn', linkedin], ['GitHub', github], ['Google Scholar', scholar]
+].filter(([, url]) => url);
+const description = 'Jiahao (Ares) Mei studies Computer Science and Data Science at the University of Michigan. His research interests include language models and conversational data analysis.';
+---
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jiahao (Ares) Mei | University of Michigan</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#faf7ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#201d19" media="(prefers-color-scheme: dark)" />
+</head>
+<body>
+  <div class="page" id="top">
+    <header>
+      <div class="portrait">
+        {portrait ? <img src="/portrait.jpg" width="204" height="204" alt="Jiahao Mei" /> : <span aria-hidden="true">JM</span>}
+      </div>
+      <div>
+        <h1>Jiahao <em>(Ares)</em> Mei</h1>
+        <p class="meta">University of Michigan<br />Computer Science &amp; Data Science</p>
+      </div>
+      <nav aria-label="On this page">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#education">Education</a>
+        <a href="#beyond">Beyond</a>
+      </nav>
+      <div class="links">
+        {links.map(([label, url]) => <a href={url}>{label}</a>)}
+        {cv && <a href="/cv.pdf" download="Jiahao-Mei-CV.pdf">Download CV</a>}
+      </div>
+    </header>
+    <main>
+      <section id="about">
+        <h2>About</h2>
+        <p>Jiahao (Ares) Mei is an undergraduate student at the University of Michigan, Ann Arbor, double majoring in Computer Science and Data Science.</p>
+        <p>His research interests include natural language processing, large language models, and adaptive learning systems. He is particularly interested in how intelligent systems acquire, retain, and utilize contextual information to better understand human intent and adapt to new environments.</p>
+      </section>
+      <section id="research">
+        <h2>Research</h2>
+        <h3><a href="https://datasemanticslab.org/">Data Semantics Lab</a></h3>
+        <p class="meta">University of Michigan School of Information</p>
+        <p>Jiahao is working with <a href="https://si.umich.edu/people/vidya-setlur">Professor Vidya Setlur</a> at the Data Semantics Lab on ambiguity resolution in conversational data analytics. His current research focuses on understanding user intent and exploring how intelligent systems can respond to ambiguous analytical queries.</p>
+      </section>
+      <section id="education">
+        <h2>Education</h2>
+        <div class="school"><h3>University of Michigan</h3><span>2025 – Present</span></div>
+        <p class="meta">College of Literature, Science, and the Arts<br />Computer Science &amp; Data Science<br />Ann Arbor, Michigan</p>
+        <div class="school"><h3>University of Washington</h3><span>2024 – 2025</span></div>
+        <p class="meta">Seattle, Washington</p>
+      </section>
+      <section id="beyond">
+        <h2>Beyond research</h2>
+        <p>Outside of research, Jiahao enjoys fencing, debate, and traveling. He competes in foil fencing with the University of Michigan Fencing Club.</p>
+        <p>At the University of Washington, he captained a three-person Chinese debate team that finished as runners-up in a North American freshman debate tournament.</p>
+      </section>
+      <footer><a href="#top">Back to top</a></footer>
+    </main>
+  </div>
+</body>
 </html>
+
+<style>
+  :global(*) { box-sizing: border-box }
+  :global(html) { color-scheme: light dark }
+  body {
+    --paper:#faf7ee; --ink:#292623; --link:#804329; --dim:#675e55; --line:#dcd3c5;
+    background:var(--paper); color:var(--ink); margin:0;
+    font:17px/1.65 Arial, Helvetica, sans-serif;
+  }
+  @media (prefers-color-scheme:dark) {
+    body { --paper:#201d19; --ink:#faf0db; --link:#efb689; --dim:#c8b9a9; --line:#514536 }
+  }
+  .page { max-width:1120px; margin:auto; padding:65px 5% 80px; display:grid; grid-template-columns:29% 1fr; gap:8% }
+  header { display:flex; flex-direction:column; gap:26px; align-items:flex-start; align-self:start }
+  @media (min-width:761px) and (min-height:720px) { header { position:sticky; top:50px } }
+  .portrait {
+    width:min(204px,90%); aspect-ratio:1; border-radius:50%; overflow:hidden;
+    display:grid; place-items:center; color:white; font:italic 70px Georgia,serif;
+    background:repeating-radial-gradient(ellipse at 20% 120%,transparent 0 5px,#fff3 5px 6px),linear-gradient(145deg,#412b23,#aa7853);
+  }
+  img { width:100%; height:100%; object-fit:cover; object-position:50% 38% }
+  h1,h2,h3,p { margin:0 }
+  h1 { font-size:2.3rem; line-height:1.1; font-weight:600; letter-spacing:-.06em }
+  em { color:var(--link); font-style:normal }
+  h1 + .meta { margin-top:16px }
+  nav,.links { display:flex; gap:14px; font-size:15px; line-height:1.4 }
+  nav { flex-direction:column }
+  .links { flex-wrap:wrap; row-gap:10px }
+  a { color:var(--link); text-underline-offset:4px; text-decoration-color:color-mix(in srgb,currentColor 45%,transparent) }
+  nav a { text-decoration:none }
+  a:hover,a:focus-visible { text-decoration:underline; text-decoration-color:currentColor }
+  section { padding:34px 0; scroll-margin-top:28px }
+  section + section,footer { border-top:1px solid var(--line) }
+  #about { padding-top:0; font-size:21px }
+  h2 { font-size:15px; line-height:1.4; letter-spacing:.1em; text-transform:uppercase; color:var(--link); margin-bottom:20px }
+  h3 { font-size:18px; line-height:1.4 }
+  p+p { margin-top:14px }
+  .meta,.school span,footer { font-size:15px; color:var(--dim) }
+  .school { display:flex; justify-content:space-between; align-items:baseline; gap:10px }
+  .school span { white-space:nowrap }
+  .school ~ .school { margin-top:22px }
+  footer { padding-top:20px }
+  @media (max-width:760px) {
+    .page { display:block; padding:30px 6% 48px }
+    header { display:grid; grid-template-columns:28% 1fr; gap:18px; padding-bottom:24px; align-items:center }
+    .portrait { width:100%; font-size:10vw }
+    h1 { font-size:clamp(25px,6vw,36px) }
+    h1 + .meta { margin-top:8px }
+    .meta,.school span { font-size:14px }
+    nav,.links { grid-column:1/-1; flex-flow:row wrap; gap:10px 16px }
+    section { padding:26px 0 }
+    #about { border-top:1px solid var(--line); padding-top:26px; font-size:18px }
+    .school { display:block }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    :global(html) { scroll-behavior:smooth }
+    .page { animation:appear .35s ease-out }
+    @keyframes appear { from { opacity:.25; transform:translateY(6px) } }
+  }
+</style>
