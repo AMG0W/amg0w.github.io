@@ -16,6 +16,23 @@ const links = [
   ['Personal email', personalEmail ? 'mailto:' + personalEmail : ''],
   ['LinkedIn', linkedin], ['GitHub', github], ['Google Scholar', scholar]
 ].filter(([, url]) => url);
+const homepage = new URL('/', Astro.site || 'https://amg0w.github.io/').href;
+const photoURL = new URL('/portrait.png', homepage).href;
+const title = 'Jiahao (Ares) Mei | University of Michigan';
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: homepage,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Jiahao Mei',
+    alternateName: 'Ares Mei',
+    url: homepage,
+    image: portrait ? photoURL : undefined,
+    affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Michigan' },
+    sameAs: [linkedin, github, scholar].filter(Boolean)
+  }
+};
 const description = 'Jiahao (Ares) Mei studies Computer Science and Data Science at the University of Michigan. His research interests include language models and conversational data analysis.';
 ---
 <!doctype html>
@@ -23,7 +40,16 @@ const description = 'Jiahao (Ares) Mei studies Computer Science and Data Science
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jiahao (Ares) Mei | University of Michigan</title>
+  <title>{title}</title>
+  <link rel="canonical" href={homepage} />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content={title} />
+  <meta property="og:url" content={homepage} />
+  <meta property="og:description" content={description} />
+  {portrait && <meta property="og:image" content={photoURL} />}
+  {portrait && <meta property="og:image:alt" content="Jiahao (Ares) Mei" />}
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(profile)}></script>
   <meta name="description" content={description} />
   <meta name="theme-color" content="#faf7ee" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#201d19" media="(prefers-color-scheme: dark)" />
