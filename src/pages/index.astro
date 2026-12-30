@@ -1,8 +1,8 @@
 ---
 import { existsSync } from 'node:fs';
 
-// Put portrait.jpg and cv.pdf in public/. Only include files intended for publication.
-const portrait = existsSync('public/portrait.jpg');
+// Put portrait.png and cv.pdf in public/. Only include files intended for publication.
+const portrait = existsSync('public/portrait.png');
 const showCV = true; // Change to true after adding the updated public CV.
 const cv = showCV && existsSync('public/cv.pdf');
 // Add addresses and full profile URLs here. Empty fields stay hidden.
@@ -32,7 +32,7 @@ const description = 'Jiahao (Ares) Mei studies Computer Science and Data Science
   <div class="page" id="top">
     <header>
       <div class="portrait">
-        {portrait ? <img src="/portrait.jpg" width="204" height="204" alt="Jiahao Mei" /> : <span aria-hidden="true">JM</span>}
+        {portrait ? <img src="/portrait.png" width="204" height="204" alt="Jiahao Mei" /> : <span aria-hidden="true">JM</span>}
       </div>
       <div>
         <h1>Jiahao <em>(Ares)</em> Mei</h1>
@@ -98,7 +98,7 @@ const description = 'Jiahao (Ares) Mei studies Computer Science and Data Science
     display:grid; place-items:center; color:white; font:italic 70px Georgia,serif;
     background:repeating-radial-gradient(ellipse at 20% 120%,transparent 0 5px,#fff3 5px 6px),linear-gradient(145deg,#412b23,#aa7853);
   }
-  img { width:100%; height:100%; object-fit:cover; object-position:50% 38% }
+  img { width:100%; height:100%; object-fit:cover; object-position:50% 22% }
   h1,h2,h3,p { margin:0 }
   h1 { font-size:2.3rem; line-height:1.1; font-weight:600; letter-spacing:-.06em }
   em { color:var(--link); font-style:normal }
